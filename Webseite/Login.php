@@ -3,10 +3,10 @@ session_start();
 ?>
 
 <?php
-$host = 'v2201910106725100809.hotsrv.de';
+$host = 'localhost';
 $db   = 'db_6it24g1_db1';
 $user = 'db_6it24g1_db1';
-$pass = 'GiNTRrLd3?CUQkXUkj';
+$pass = 'Fitnessstudios1234';
 
 try {
   $conn = new PDO("mysql:host=$host;dbname=$db", $user, $pass);
@@ -53,10 +53,10 @@ $conn = null;
 
 <?php
 
-if($_POST["username"] == "admin" && $_POST["password"] == "1234") {
-  $_SESSION["username"] = $_POST["username"];
-  $_SESSION["password"] = $_POST["password"];
-}
+// if($_POST["username"] == "admin" && $_POST["password"] == "1234") {
+//   $_SESSION["username"] = $_POST["username"];
+//   $_SESSION["password"] = $_POST["password"];
+// }
 
 
 // Output session variables that were set on previous page
