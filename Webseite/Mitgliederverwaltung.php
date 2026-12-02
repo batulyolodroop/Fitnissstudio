@@ -20,9 +20,9 @@ try {
 include('zusatz/session.php');
 
 try {
-  $sql = "SELECT Tbl_Mitglieder.PK_Mitglieder, Tbl_Mitglieder.Vorname, Tbl_Mitglieder.Nachname, Tbl_Mitgliedschaften.Name FROM Tbl_Mitglieder 
-          LEFT JOIN zTbl_MitgliedMitgliedschaften ON zTbl_MitgliedMitgliedschaften.FK_Mitglied = Tbl_Mitglieder.PK_Mitglieder
-          LEFT JOIN Tbl_Mitgliedschaften ON zTbl_MitgliedMitgliedschaften.FK_Mitgliedschaft = Tbl_Mitgliedschaften.PK_Mitgliedschaft";
+  $sql = "SELECT Tbl_Mitglied.PK_Mitglieder, Tbl_Mitglied.Vorname, Tbl_Mitglied.Nachname, Tbl_Mitgliedschaft.Name FROM Tbl_Mitglieder 
+          LEFT JOIN ztbl_MitgliedMitgliedschaft ON ztbl_MitgliedMitgliedschaft.FK_Mitglied = Tbl_Mitglieder.PK_Mitglieder
+          LEFT JOIN Tbl_Mitgliedschaft ON ztbl_MitgliedMitgliedschaft.FK_Mitgliedschaft = Tbl_Mitgliedschaft.PK_Mitgliedschaft";
   // Execute the SQL query
   $result = $conn->query($sql);
   // Process the result set
@@ -34,7 +34,7 @@ try {
       echo "<td>" . $row['PK_Mitglieder'] . "</td>";
       echo "<td>" . $row['Vorname'] . "</td>";
       echo "<td>" . $row['Nachname'] . "</td>";
-       echo "<td>" . $row['Name'] . "</td>";
+      echo "<td>" . $row['Name'] . "</td>";
       echo "</tr>";
     }
     echo "</table>";
