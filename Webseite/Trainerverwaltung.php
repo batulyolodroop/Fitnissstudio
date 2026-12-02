@@ -52,7 +52,7 @@ $conn = null;
 <th>Spezialisierung</th>
 </tr>
 
-<?php 
+/*<?php 
 
 foreach($Trainer in $Train)
 {
@@ -63,7 +63,7 @@ foreach($Trainer in $Train)
 }
 
 
-?>
+?>*/
 
 </table>
 </body>
