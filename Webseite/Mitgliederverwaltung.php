@@ -21,7 +21,7 @@ include('zusatz/session.php');
 
 try {
   $sql = "SELECT Tbl_Mitglied.PK_Mitglieder, Tbl_Mitglied.Vorname, Tbl_Mitglied.Nachname, Tbl_Mitgliedschaft.Name FROM Tbl_Mitglied
-          LEFT JOIN ztbl_MitgliedMitgliedschaft ON ztbl_MitgliedMitgliedschaft.FK_Mitglied = Tbl_Mitglieder.PK_Mitglieder
+          LEFT JOIN ztbl_MitgliedMitgliedschaft ON ztbl_MitgliedMitgliedschaft.FK_Mitglied = Tbl_Mitglied.PK_Mitglieder
           LEFT JOIN Tbl_Mitgliedschaft ON ztbl_MitgliedMitgliedschaft.FK_Mitgliedschaft = Tbl_Mitgliedschaft.PK_Mitgliedschaft";
   // Execute the SQL query
   $result = $conn->query($sql);
