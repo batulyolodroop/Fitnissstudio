@@ -4,6 +4,10 @@ $db   = 'db_6it24g1_db1';
 $user = 'db_6it24g1_db1';
 $pass = 'Fitnessstudios1234';
 
+$charset = 'utf8mb4';
+
+$dsn = "mysql:host=$host;dbname=$db;charset=$charset";
+
 try {
   $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
   // set the PDO error mode to exception
@@ -17,6 +21,7 @@ try {
   // Prepare the SQL query template
   $stmt = $conn->prepare($sql);
   $stmt->execute([]);
+  $Trainer = $stmt->fetchALL();
 
   echo "New records created successfully";
 } catch(PDOException $e) {
@@ -44,8 +49,8 @@ $conn = null;
 <th>Nachname</th>
 <th>Qualifikation</th>
 <th>Spezialisierung</th>
-
 </tr>
+
 
 
 
