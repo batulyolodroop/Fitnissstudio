@@ -52,9 +52,18 @@ $conn = null;
 <th>Spezialisierung</th>
 </tr>
 
+<?php 
+
+foreach($Trainer in $Train)
+{
+?>
+<td><?= $Train['Vorname'];?><td>
+
+<?php
+}
 
 
-
+?>
 
 </table>
 </body>
