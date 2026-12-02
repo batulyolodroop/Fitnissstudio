@@ -20,14 +20,14 @@ try {
 include('zusatz/session.php');
 
 try {
-  $sql = "SELECT Tbl_Mitglied.PK_Mitglieder, Tbl_Mitglied.Vorname, Tbl_Mitglied.Nachname, Tbl_Mitgliedschaft.Name FROM Tbl_Mitglied
+  $sql = "SELECT Tbl_Mitglied.PK_Mitglieder, Tbl_Mitglied.Vorname, Tbl_Mitglied.Nachname, Tbl_Mitgliedschaft.Name, Tbl_Mitgliedschaft.Laufzeit FROM Tbl_Mitglied
           LEFT JOIN ztbl_MitgliedMitgliedschaft ON ztbl_MitgliedMitgliedschaft.FK_Mitglied = Tbl_Mitglied.PK_Mitglieder
           LEFT JOIN Tbl_Mitgliedschaft ON ztbl_MitgliedMitgliedschaft.FK_Mitgliedschaft = Tbl_Mitgliedschaft.PK_Mitgliedschaft";
   // Execute the SQL query
   $result = $conn->query($sql);
   // Process the result set
   if ($result->rowCount() > 0) {
-    echo "<table><tr><th>ID</th><th>Vorname</th><th>Nachname</th><th>Mitgliedschaft</th></tr>";
+    echo "<table><tr><th>ID</th><th>Vorname</th><th>Nachname</th><th>Mitgliedschaft</th><th>Laufzeit</th></tr>";
     // Output data of each row
     while($row = $result->fetch()) {
       echo "<tr>";
@@ -35,6 +35,7 @@ try {
       echo "<td>" . $row['Vorname'] . "</td>";
       echo "<td>" . $row['Nachname'] . "</td>";
       echo "<td>" . $row['Name'] . "</td>";
+      echo "<td>" . $row['Laufzeit'] . "</td>";
       echo "</tr>";
     }
     echo "</table>";
