@@ -13,11 +13,11 @@ try {
 }
 
 try {
-  $sql = "Select * From Tbl_Trainer ";
+  $sql = "SELECT tbl Tbl_Trainer.Vorname , Tbl_Trainer.Nachname , Tbl_Trainer.Qualifikation , Tbl_Trainer.Spezialisierung FROM Tbl_Trainer ";
   // Prepare the SQL query template
   $stmt = $conn->prepare($sql);
-  // Execute with values
   $stmt->execute([]);
+
   echo "New records created successfully";
 } catch(PDOException $e) {
   echo "Error: " . $e->getMessage();
@@ -38,6 +38,19 @@ $conn = null;
 </head>
 <body>
     
+<table border = 10>
+<tr>
+<th>Vorname</th>
+<th>Nachname</th>
+<th>Qualifikation</th>
+<th>Spezialisierung</th>
+
+</tr>
+
+
+
+
+</table>
 </body>
 </html>
 
