@@ -16,17 +16,41 @@ try {
   die("Could not connect. " . $e->getMessage());
 }
 
-try {
-  $sql = "INSERT INTO MyGuests () VALUES ()";
-  // Prepare the SQL query template
-  $stmt = $conn->prepare($sql);
-  // Execute with values
-  $stmt->execute([]);
+if($_SERVER['REQUEST_METHOD'] == 'POST' && isset($conn)){
+  $E_Mail = trim($_POST['E_Mail'] ?? '');
+  $Passwort = trim($_POST['Passwort'] ?? ''); 
 
-  echo "New records created successfully";
+ if (!empty($E_Mail) && !empty($Passwort) ) {
+  
+try {
+  
+  $stmt = $conn ->prepare ("SELECT * FROM tbl_Mitarbeiter WHERE E_Mail = :E_Mail");
+  $stmt -> bindParam(':E_Mail',$E_Mail, PDO::PARA:_STR)
+  $stmt->execute();
+  $user = $stmt->fetch(PDO::FETCH_ASSOC)
+
+ if ($user && password_verify($Passwort, $user['Passwort']) && $user['Rolle'] == 'Mitarbeiter') {
+    $_SESSION['Mitarbeiter'] = true;
+    $_SESSION['User_id'] = $user['PK_Mitarbeiter']
+    header('Location: index.php')
+    else {
+        $message = 'Anmeldedaten Ungültig'
+    }
+ }
+  
+  
 } catch(PDOException $e) {
+  $message = 'Fehler'
   echo "Error: " . $e->getMessage();
 }
+
+ }
+  else {
+      $message = 'Ausfühlen bitter'
+  }
+}
+
+
 
 $stmt = null;
 $conn = null;
@@ -55,7 +79,6 @@ $conn = null;
 
 // if($_POST["username"] == "admin" && $_POST["password"] == "1234") {
 //   $_SESSION["username"] = $_POST["username"];
-//   $_SESSION["password"] = $_POST["password"];
 // }
 
 
