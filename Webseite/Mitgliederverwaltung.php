@@ -22,7 +22,7 @@ include('zusatz/session.php');?>
 <?php
 try {
   $sql = "SELECT Tbl_Mitglied.PK_Mitglieder, Tbl_Mitglied.Vorname, Tbl_Mitglied.Nachname, Tbl_Mitgliedschaft.Name, Tbl_Mitgliedschaft.Laufzeit, 
-          Tbl_Mitgliedschaft.Kündigungsfrist, Tbl_Mitgliedschaft.Status, Tbl_Trainingsplan.Bezeichnung FROM Tbl_Mitglied
+          Tbl_Mitgliedschaft.Kündigungsfrist, Tbl_Mitgliedschaft.Status, Tbl_Trainingsplan.Bezeichnung, Tbl_Trainingsplan.Beschreibung FROM Tbl_Mitglied
           LEFT JOIN ztbl_MitgliedMitgliedschaft ON ztbl_MitgliedMitgliedschaft.FK_Mitglied = Tbl_Mitglied.PK_Mitglieder
           LEFT JOIN Tbl_Mitgliedschaft ON ztbl_MitgliedMitgliedschaft.FK_Mitgliedschaft = Tbl_Mitgliedschaft.PK_Mitgliedschaft
           LEFT JOIN ztbl_TrainingsplanMitglied ON ztbl_TrainingsplanMitglied.FK_Mitglieder = Tbl_Mitglied.PK_Mitglieder
@@ -41,6 +41,7 @@ try {
       <th>Kündigungsfrist</th>
       <th>Status</th>
       <th>Bezeichnung</th>
+      <th>Beschreibung</th>
     </tr>
     <?php
     while($row = $result->fetch()) { ?>
@@ -53,6 +54,7 @@ try {
       <td><?= $row['Kündigungsfrist'];?></td>
       <td><?= $row['Status'];?></td>
       <td><?= $row['Bezeichnung'];?></td>
+      <td><?= $row['Beschreibung'];?></td>
     </tr>
     <?php }; ?>
   </table>
