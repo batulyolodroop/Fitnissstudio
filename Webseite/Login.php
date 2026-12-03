@@ -33,10 +33,12 @@ try {
     $_SESSION['Mitarbeiter'] = true;
     $_SESSION['User_id'] = $user['PK_Mitarbeiter']
     header('Location: index.php')
-    else {
+    
+ }
+ 
+ else {
         $message = 'Anmeldedaten Ungültig'
     }
- }
   
   
 } catch(PDOException $e) {
@@ -75,18 +77,3 @@ $conn = null;
 </body>
 </html>
 
-<?php
-
-// if($_POST["username"] == "admin" && $_POST["password"] == "1234") {
-//   $_SESSION["username"] = $_POST["username"];
-// }
-
-
-// Output session variables that were set on previous page
-if(isset($_SESSION["username"]) && isset($_SESSION["password"])) {
-  echo "username is " . $_SESSION["username"] . ".<br>";
-  echo "password is " . $_SESSION["password"] . ".";
-} else {
-  echo "No username or password found.";
-}
-?>
