@@ -45,7 +45,8 @@ $page = "";
       case 'Personalverwaltung': include('Webseite/Personalverwaltung.php'); break;
       case 'Produktverwaltung': include('Webseite/Produktverwaltung.php'); break;
       case 'Trainerverwaltung': include('Webseite/Trainerverwaltung.php'); break;
-      default: include('Webseite/Login.php'); break;
+     
+     default: include('Webseite/Login.php'); break;
     }
 ?>
 
@@ -60,6 +61,7 @@ $page = "";
     <li><a href="Webseite/Personalverwaltung.php">Personalverwaltung</a></li>
     <li><a href="Webseite/Produktverwaltung.php">Produktverwaltung</a></li>
     <li><a href="Webseite/Trainerverwaltung.php">Trainerverwaltung</a></li>
+        <li><a href="index_inhalt/navbar.php">navbar</a></li>
 
   
 </ul>
