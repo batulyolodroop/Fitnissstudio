@@ -18,13 +18,13 @@ try {
 }
 
 try {
-  $sql = "SELECT tbl Tbl_Trainer.Vorname , Tbl_Trainer.Nachname , Tbl_Trainer.Qualifikation , Tbl_Trainer.Spezialisierung FROM Tbl_Trainer ";
+  $sql = "SELECT  Tbl_Trainer.Vorname , Tbl_Trainer.Nachname , Tbl_Trainer.Qualifikation , Tbl_Trainer.Spezialisierung FROM Tbl_Trainer ";
   // Prepare the SQL query template
   $stmt = $conn->prepare($sql);
   $stmt->execute([]);
   $Trainer = $stmt->fetchALL();
 
-  echo "New records created successfully";
+  
 } catch(PDOException $e) {
   echo "Error: " . $e->getMessage();
 }
@@ -37,7 +37,7 @@ $conn = null;
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<h1>asfsaf</h1>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
@@ -52,18 +52,17 @@ $conn = null;
 <th>Spezialisierung</th>
 </tr>
 
-/*<?php 
-
-foreach($Trainer in $Train)
+<?php 
+foreach($Trainer as $Train)
 {
 ?>
-<td><?= $Train['Vorname'];?><td>
 
-<?php
-}
+<td><?= $Train['Vorname'];?></td>
+    <td><?= $Train['Nachname'];?></td>
+        <td><?= $Train['Qualifikation'];?></td>
+            <td><?= $Train['Spezialisierung'];?></td>
 
-
-?>*/
+<?php } ?>
 
 </table>
 </body>
