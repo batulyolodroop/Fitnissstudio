@@ -56,12 +56,12 @@ $conn = null;
 foreach($Trainer as $Train)
 {
 ?>
-
+<tr>
 <td><?= $Train['Vorname'];?></td>
     <td><?= $Train['Nachname'];?></td>
         <td><?= $Train['Qualifikation'];?></td>
             <td><?= $Train['Spezialisierung'];?></td>
-
+</tr>
 <?php } ?>
 
 </table>
