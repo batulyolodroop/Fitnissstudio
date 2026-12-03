@@ -17,8 +17,9 @@ try {
     die("Datenbankverbindung fehlgeschlagen: " . $e->getMessage());
 }
 
-include('zusatz/session.php');
+include('zusatz/session.php');?>
 
+<?php
 try {
   $sql = "SELECT Tbl_Mitglied.PK_Mitglieder, Tbl_Mitglied.Vorname, Tbl_Mitglied.Nachname, Tbl_Mitgliedschaft.Name, Tbl_Mitgliedschaft.Laufzeit, 
           Tbl_Mitgliedschaft.Kündigungsfrist, Tbl_Mitgliedschaft.Status, Tbl_Trainingsplan.Bezeichnung FROM Tbl_Mitglied
@@ -29,24 +30,34 @@ try {
   // Execute the SQL query
   $result = $conn->query($sql);
   // Process the result set
-  if ($result->rowCount() > 0) {
-    echo "<table><tr><th>ID</th><th>Vorname</th><th>Nachname</th><th>Mitgliedschaft</th><th>Laufzeit</th><th>Kündigungsfrist</th><th>Status</th><th>Bezeichnung</th></tr>";
-    // Output data of each row
-    while($row = $result->fetch()) {
-      echo "<tr>";
-      echo "<td>" . $row['PK_Mitglieder'] . "</td>";
-      echo "<td>" . $row['Vorname'] . "</td>";
-      echo "<td>" . $row['Nachname'] . "</td>";
-      echo "<td>" . $row['Name'] . "</td>";
-      echo "<td>" . $row['Laufzeit'] . "</td>";
-      echo "<td>" . $row['Kündigungsfrist'] . "</td>";
-      echo "<td>" . $row['Status'] . "</td>";
-      echo "<td>" . $row['Bezeichnung'] . "</td>";
-      echo "</tr>";
-    }
-    echo "</table>";
-    unset($result);
-  } else {
+  if ($result->rowCount() > 0) { ?>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Vorname</th>
+      <th>Nachname</th>
+      <th>Mitgliedschaft</th>
+      <th>Laufzeit</th>
+      <th>Kündigungsfrist</th>
+      <th>Status</th>
+      <th>Bezeichnung</th>
+    </tr>
+    <?php
+    while($row = $result->fetch()) { ?>
+    <tr>
+      <td><?= $row['PK_Mitglieder'];?></td>
+      <td><?= $row['Vorname'];?></td>
+      <td><?= $row['Nachname'];?></td>
+      <td><?= $row['Name'];?></td>
+      <td><?= $row['Laufzeit'];?></td>
+      <td><?= $row['Kündigungsfrist'];?></td>
+      <td><?= $row['Status'];?></td>
+      <td><?= $row['Bezeichnung'];?></td>
+    </tr>
+    <?php }; ?>
+  </table>
+   <?php unset($result);
+   } else {
     echo "No records found.";
   }
 } catch(PDOException $e) {
@@ -54,5 +65,4 @@ try {
 }
 
 $conn = null;
-
 ?>
