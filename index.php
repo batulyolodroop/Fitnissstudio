@@ -19,7 +19,6 @@ try {
     die("Datenbankverbindung fehlgeschlagen: " . $e->getMessage());
 }
 
-include('zusatz/session.php');
 
 ?>
 
@@ -34,7 +33,8 @@ include('zusatz/session.php');
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
 </head>
 <body>
-<?php include('zusatz/Nav.php'); ?>
+
+
 
 <?php
 $page = "";
@@ -47,11 +47,12 @@ $page = "";
       case 'Personalverwaltung': include('Webseite/Personalverwaltung.php'); break;
       case 'Produktverwaltung': include('Webseite/Produktverwaltung.php'); break;
       case 'Trainerverwaltung': include('Webseite/Trainerverwaltung.php'); break;
-      default: include('Webseite/Login.php'); break;
+     
+     default: include('Webseite/Login.php'); break;
     }
 ?>
 
-<?php include('Dark.php'); ?>
+
 
 
 <ul>
@@ -62,6 +63,7 @@ $page = "";
     <li><a href="Webseite/Personalverwaltung.php">Personalverwaltung</a></li>
     <li><a href="Webseite/Produktverwaltung.php">Produktverwaltung</a></li>
     <li><a href="Webseite/Trainerverwaltung.php">Trainerverwaltung</a></li>
+        <li><a href="index_inhalt/navbar.php">navbar</a></li>
 
   
 </ul>
