@@ -1,12 +1,19 @@
-<?php
-session_start();
-?>
+
 
 <?php
-$host = 'v2201910106725100809.hotsrv.de';
+echo 'Argon2i hash: ' . password_hash('Admin', PASSWORD_ARGON2I);
+
+
+if($_SERVER['REQUEST_METHOD'] == 'POST'){
+  $E_Mail = trim($_POST['E_Mail'] ?? '');
+  $Passwort = trim($_POST['Passwort'] ?? ''); 
+
+ if (!empty($E_Mail) && !empty($Passwort) ) {
+
+$host = 'localhost';
 $db   = 'db_6it24g1_db1';
 $user = 'db_6it24g1_db1';
-$pass = 'GiNTRrLd3?CUQkXUkj';
+$pass = 'Fitnessstudios1234';
 
 try {
   $conn = new PDO("mysql:host=$host;dbname=$db", $user, $pass);
@@ -15,25 +22,46 @@ try {
 } catch(PDOException $e){
   die("Could not connect. " . $e->getMessage());
 }
-
+  
 try {
-  $sql = "INSERT INTO MyGuests () VALUES ()";
-  // Prepare the SQL query template
-  $stmt = $conn->prepare($sql);
-  // Execute with values
-  $stmt->execute([]);
+  
+  $stmt = $conn ->prepare ("SELECT * FROM tbl_Mitarbeiter WHERE E_Mail = :E_Mail");
+  $stmt -> bindParam(':E_Mail',$E_Mail, PDO::PARA:_STR)
+  $stmt->execute();
+  $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-  echo "New records created successfully";
+ if ($user && password_verify($Passwort, $user['Passwort']) && $user['Rolle'] == 'Mitarbeiter') {
+    session_start();   
+    $_SESSION['Mitarbeiter'] = true;
+    $_SESSION['User_id'] = $user['PK_Mitarbeiter']
+    header('Location: index.php')
+    
+ }
+
+ else {
+        $message = 'Anmeldedaten Ungültig'
+    }
+  
+  
 } catch(PDOException $e) {
+  $message = 'Fehler'
   echo "Error: " . $e->getMessage();
 }
+
+ }
+  else {
+      $message = 'Ausfühlen bitter'
+  }
+}
+
+
 
 $stmt = null;
 $conn = null;
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,25 +73,9 @@ $conn = null;
 
 <input type="text" name="username" placeholder="Username">
 <input type="password" name="password" placeholder="Password">
-<button type="submit">Login</button>
+<button type="submit" name = "login" >Login</button>
 
 </form>
 </body>
 </html>
 
-<?php
-
-if($_POST["username"] == "admin" && $_POST["password"] == "1234") {
-  $_SESSION["username"] = $_POST["username"];
-  $_SESSION["password"] = $_POST["password"];
-}
-
-
-// Output session variables that were set on previous page
-if(isset($_SESSION["username"]) && isset($_SESSION["password"])) {
-  echo "username is " . $_SESSION["username"] . ".<br>";
-  echo "password is " . $_SESSION["password"] . ".";
-} else {
-  echo "No username or password found.";
-}
-?>
