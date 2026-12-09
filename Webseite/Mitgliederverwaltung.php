@@ -18,7 +18,7 @@ try {
 }
 
 try {
-  $sql = "SELECT Tbl_Mitglied.PK_Mitglieder, Tbl_Mitglied.Vorname, Tbl_Mitglied.Nachname, Tbl_Mitgliedschaft.Name, Tbl_Mitgliedschaft.Laufzeit, 
+  $sql = "SELECT Tbl_Mitglied.Vorname, Tbl_Mitglied.Nachname, Tbl_Mitgliedschaft.Name, Tbl_Mitgliedschaft.Laufzeit, 
           Tbl_Mitgliedschaft.Kündigungsfrist, Tbl_Mitgliedschaft.Status, Tbl_Trainingsplan.Bezeichnung, Tbl_Trainingsplan.Beschreibung 
           FROM Tbl_Mitglied
           LEFT JOIN ztbl_MitgliedMitgliedschaft ON ztbl_MitgliedMitgliedschaft.FK_Mitglied = Tbl_Mitglied.PK_Mitglieder
@@ -31,7 +31,6 @@ try {
   if ($result->rowCount() > 0) { ?>
   <table>
     <tr>
-      <th>ID</th>
       <th>Vorname</th>
       <th>Nachname</th>
       <th>Mitgliedschaft</th>
@@ -40,11 +39,11 @@ try {
       <th>Status</th>
       <th>Bezeichnung</th>
       <th>Beschreibung</th>
+      <th>Aktionen</th>
     </tr>
     <?php
     while($row = $result->fetch()) { ?>
     <tr>
-      <td><?= $row['PK_Mitglieder'];?></td>
       <td><?= $row['Vorname'];?></td>
       <td><?= $row['Nachname'];?></td>
       <td><?= $row['Name'];?></td>
@@ -53,8 +52,9 @@ try {
       <td><?= $row['Status'];?></td>
       <td><?= $row['Bezeichnung'];?></td>
       <td><?= $row['Beschreibung'];?></td>
+      <td><a href=""></a></td>
     </tr>
-    <?php }; ?>
+<?php }; ?>
   </table>
    <?php unset($result);
    } else {
