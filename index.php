@@ -1,4 +1,6 @@
-<?php 
+<?php
+session_start();    
+print_r($_SESSION);
 $host = 'localhost';
 $db   = 'db_6it24g1_db1';
 $user = 'db_6it24g1_db1';
